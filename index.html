@@ -27,7 +27,6 @@ let count=0,drag=null,offset={x:0,y:0};const toast=document.getElementById('toas
 function update(){document.getElementById('pct').textContent=Math.round(count/4*100)+'%';for(let i=0;i<4;i++)document.getElementById('d'+i).classList.toggle('on',i<count)}
 function clonePart(type){const el=document.querySelector('.tray-part[data-type="'+type+'"]');const art=el.querySelector(':scope > div').cloneNode(true);art.classList.add('part');art.dataset.type=type;document.body.appendChild(art);return art}
 function point(e){return e.touches?e.touches[0]:e}
-}
 function rect(el){return el.getBoundingClientRect()}
 document.querySelectorAll('.tray-part').forEach(tray=>{
  tray.addEventListener('pointerdown',e=>{e.preventDefault();const type=tray.dataset.type;if(tray.dataset.used)return;drag=clonePart(type);const pr=rect(tray),q=point(e);drag.style.left=(pr.left+pr.width/2-35)+'px';drag.style.top=(pr.top+pr.height/2-35)+'px';drag.setPointerCapture?.(e.pointerId);offset={x:q.clientX-pr.left-pr.width/2,y:q.clientY-pr.top-pr.height/2};tray.dataset.used='1';tray.style.opacity='.35';});
