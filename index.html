@@ -1,147 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Curve Cart</title>
-  <style>
-    :root { --ink:#17243b; --paper:#fbf8ef; --orange:#f47a3a; --blue:#3d73a8; --yellow:#ffc95a; }
-    * { box-sizing:border-box; }
-    html,body { width:100%; height:100%; margin:0; overflow:hidden; }
-    body { font-family:"Trebuchet MS",Arial,sans-serif; background:#bfe0df; color:var(--ink); }
-    canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
-    .topbar { position:absolute; z-index:4; left:0; right:0; top:0; height:82px; display:flex; align-items:center; justify-content:space-between; padding:14px 22px; pointer-events:none; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:-1px; font-size:25px; text-shadow:0 2px rgba(255,255,255,.8); }
-    .brand-mark { width:46px; height:46px; border:4px solid var(--ink); border-radius:50%; background:var(--yellow); position:relative; box-shadow:2px 3px 0 var(--ink); }
-    .brand-mark:before { content:""; position:absolute; width:25px; height:12px; left:7px; top:8px; border:3px solid var(--ink); border-bottom:0; border-radius:12px 12px 0 0; transform:rotate(-8deg); }
-    .brand-mark:after { content:""; position:absolute; width:7px; height:7px; left:5px; bottom:5px; border:3px solid var(--ink); border-radius:50%; background:#fff; box-shadow:16px 0 0 -3px #fff,16px 0 0 0 var(--ink); }
-    .stats { display:flex; gap:8px; pointer-events:auto; }
-    .pill { height:50px; min-width:92px; border:3px solid var(--ink); border-radius:15px; background:rgba(255,255,255,.94); box-shadow:3px 4px 0 rgba(23,36,59,.18); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
-    .pill span:first-child { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:1.4px; opacity:.65; }
-    .pill strong { font-size:20px; margin-top:5px; }
-    .controls { position:absolute; z-index:5; left:22px; right:22px; bottom:22px; display:flex; justify-content:space-between; align-items:flex-end; pointer-events:none; }
-    .pedals { display:flex; gap:12px; }
-    button { pointer-events:auto; border:4px solid var(--ink); color:var(--ink); background:#fff9; box-shadow:0 5px 0 var(--ink); font-family:inherit; font-weight:900; cursor:pointer; user-select:none; -webkit-user-select:none; }
-    button:active,button.pressed { transform:translateY(4px); box-shadow:0 1px 0 var(--ink); }
-    .pedal { width:72px; height:72px; border-radius:50%; display:grid; place-items:center; font-size:30px; }
-    .left { background:#84c9ba; }.right { background:var(--yellow); }
-    .menu { position:absolute; z-index:8; inset:0; display:grid; place-items:center; background:rgba(190,224,223,.35); backdrop-filter:blur(3px); }
-    .menu.hidden { display:none; }
-    .card { width:min(420px,calc(100% - 36px)); border:5px solid var(--ink); border-radius:24px; background:var(--paper); box-shadow:10px 12px 0 rgba(23,36,59,.22); padding:28px 32px 32px; text-align:center; }
-    .card .eyebrow { color:var(--orange); font-weight:900; text-transform:uppercase; letter-spacing:3px; font-size:12px; }
-    .card h1 { margin:8px 0 6px; font-size:46px; line-height:.95; letter-spacing:-3px; }
-    .card p { margin:8px auto 20px; max-width:300px; color:#5e6672; font-weight:bold; }
-    .primary { height:58px; border-radius:16px; background:var(--orange); color:white; padding:0 28px; font-size:18px; min-width:190px; text-transform:uppercase; letter-spacing:1px; }
-    .hint { position:absolute; z-index:3; left:50%; bottom:23px; transform:translateX(-50%); background:rgba(255,255,255,.88); border:3px solid var(--ink); border-radius:12px; padding:9px 14px; font-size:12px; font-weight:900; box-shadow:3px 3px 0 rgba(23,36,59,.15); }
-    @media (max-width:600px) { .topbar { height:70px; padding:10px 10px; }.brand { font-size:19px }.brand-mark{width:40px;height:40px}.stats{gap:5px}.pill{height:44px;min-width:70px}.controls{left:12px;right:12px;bottom:12px}.pedal{width:64px;height:64px}.hint{display:none} }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cartoon Car Workshop</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{font-family:"Trebuchet MS",Arial,sans-serif;background:#dff1e8;color:#18304a;user-select:none}.shop{position:absolute;inset:0;background:linear-gradient(#bfe7df 0 58%,#f2d98d 58% 100%)}.shop:before{content:"";position:absolute;left:0;right:0;top:58%;height:8px;background:#18304a}.wallline{position:absolute;inset:0;opacity:.17;background-image:linear-gradient(90deg,#18304a 2px,transparent 2px),linear-gradient(#18304a 2px,transparent 2px);background-size:58px 58px}.header{position:absolute;z-index:5;left:22px;right:22px;top:16px;display:flex;justify-content:space-between;align-items:center}.title{font-size:28px;font-weight:900;letter-spacing:-1.5px}.title small{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#ef7651}.progress{height:46px;min-width:180px;border:3px solid #18304a;border-radius:14px;background:#fffdf4;display:flex;align-items:center;padding:7px 10px;gap:8px;box-shadow:4px 5px 0 #18304a22}.dots{display:flex;gap:5px}.dot{width:12px;height:12px;border:2px solid #18304a;border-radius:50%;background:#fff}.dot.on{background:#ffc858}.percent{font-size:13px;font-weight:900;margin-left:auto}.canvas{position:absolute;left:0;right:0;top:80px;bottom:145px}.body-line{position:absolute;left:50%;top:62%;width:min(700px,72vw);height:80px;transform:translate(-50%,-50%);border-radius:50%;border-bottom:5px dashed #18304a55}.car-stage{position:absolute;left:50%;top:58%;width:min(690px,72vw);height:260px;transform:translate(-50%,-50%)}.body-slot,.wheel-slot,.engine-slot{position:absolute;border:3px dashed #18304a55;border-radius:24px;opacity:.75}.body-slot{width:420px;height:130px;left:135px;top:66px}.wheel-slot{width:82px;height:82px;border-radius:50%;top:164px}.wheel-slot.left{left:188px}.wheel-slot.right{left:430px}.engine-slot{width:150px;height:70px;left:270px;top:105px}.part{position:absolute;z-index:4;touch-action:none;cursor:grab;filter:drop-shadow(5px 7px 0 #18304a18)}.part:active{cursor:grabbing;transform:scale(.98)}.tray{position:absolute;z-index:6;left:0;right:0;bottom:0;height:145px;background:#fffdf4;border-top:5px solid #18304a;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px}.tray-label{position:absolute;left:22px;top:12px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:2px}.tray-part{position:relative;width:150px;height:110px;border:3px solid #18304a;border-radius:18px;background:#f7ead1;display:flex;align-items:center;justify-content:center;box-shadow:4px 5px 0 #18304a18}.tray-part b{position:absolute;bottom:-25px;font-size:11px;text-transform:uppercase}.wheel-art{width:72px;height:72px;border:8px solid #18304a;border-radius:50%;background:#f6f0dc;position:relative}.wheel-art:before{content:"";position:absolute;inset:14px;border:5px solid #18304a;border-radius:50%;background:#91c9bf}.wheel-art:after{content:"";position:absolute;left:28px;top:-11px;width:6px;height:86px;border-left:3px solid #18304a;border-right:3px solid #18304a}.body-art{width:125px;height:66px;position:relative}.body-art .base{position:absolute;left:3px;bottom:3px;width:119px;height:46px;border:5px solid #18304a;border-radius:22px 38px 14px 18px;background:#f2794b}.body-art .roof{position:absolute;left:34px;top:0;width:63px;height:42px;border:5px solid #18304a;border-bottom:0;border-radius:38px 38px 3px 3px;background:#f2794b}.body-art .window{position:absolute;left:42px;top:8px;width:47px;height:27px;border:4px solid #18304a;border-radius:26px 26px 2px 2px;background:#b9dfe1}.body-art .line{position:absolute;left:65px;top:10px;width:4px;height:26px;background:#18304a}.engine-art{width:82px;height:62px;border:5px solid #18304a;border-radius:10px;background:#ffc858;position:relative}.engine-art:before{content:"";position:absolute;width:20px;height:20px;border:4px solid #18304a;border-radius:50%;left:-12px;top:15px;background:#91c9bf}.engine-art:after{content:"";position:absolute;right:7px;top:8px;width:42px;height:22px;border:4px solid #18304a;border-radius:6px;background:#fff3c4}.spark{position:absolute;width:55px;height:55px;border:3px solid #18304a;border-radius:50%;background:#fffdf4;display:grid;place-items:center;box-shadow:4px 5px #18304a22}.spark:before{content:"✓";font-size:28px;color:#58a678}.placed{filter:none;cursor:default}.toast{position:absolute;z-index:10;left:50%;top:92px;transform:translate(-50%,-20px);border:3px solid #18304a;border-radius:14px;background:#fffdf4;padding:12px 18px;font-weight:900;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.finish{position:absolute;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);width:min(390px,calc(100%-32px));border:4px solid #18304a;border-radius:24px;background:#fffdf4;text-align:center;padding:28px;box-shadow:9px 10px 0 #18304a33;opacity:0;pointer-events:none}.finish.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);transition:.35s}.finish h1{margin:5px 0;font-size:38px}.finish p{font-weight:bold}.finish button{border:3px solid #18304a;border-radius:12px;background:#ef7651;color:white;padding:12px 20px;font-weight:900;font-size:16px;box-shadow:3px 4px 0 #18304a;cursor:pointer}@media(max-width:650px){.header{left:10px;right:10px}.title{font-size:21px}.progress{min-width:135px}.canvas{bottom:130px}.car-stage{width:94vw;transform:translate(-50%, -50%) scale(.78)}.tray{height:130px;gap:7px}.tray-part{width:105px;height:95px}.tray-label{display:none}.body-art{transform:scale(.8)}.engine-art{transform:scale(.8)}.wheel-art{transform:scale(.88)}}
+</style>
 </head>
 <body>
-  <canvas id="game"></canvas>
-  <div class="topbar">
-    <div class="brand"><div class="brand-mark"></div><span>CURVE CART</span></div>
-    <div class="stats"><div class="pill"><span>Fuel</span><strong id="fuel">100%</strong></div><div class="pill"><span>Distance</span><strong id="distance">0m</strong></div></div>
-  </div>
-  <div class="controls">
-    <div class="pedals"><button id="brake" class="pedal left" aria-label="Brake">◀</button><button id="gas" class="pedal right" aria-label="Gas">▶</button></div>
-  </div>
-  <div id="menu" class="menu"><div class="card"><div class="eyebrow">Hill trial</div><h1 id="title">Ready to<br>roll?</h1><p id="copy">Drawn roads, chunky wheels, and one tiny brave cart.</p><button id="start" class="primary">Start engine</button></div></div>
-
+<div class="shop"><div class="wallline"></div></div>
+<div class="header"><div class="title"><small>Build bay</small>Cartoon Car</div><div class="progress"><div class="dots"><i class="dot" id="d0"></i><i class="dot" id="d1"></i><i class="dot" id="d2"></i><i class="dot" id="d3"></i></div><span class="percent" id="pct">0%</span></div></div>
+<div class="canvas"><div class="body-line"></div><div class="car-stage" id="stage">
+  <div class="body-slot" data-slot="body"></div><div class="wheel-slot left" data-slot="wheel1"></div><div class="wheel-slot right" data-slot="wheel2"></div><div class="engine-slot" data-slot="engine"></div>
+  <div id="fbody" class="body-art placed" style="display:none;position:absolute;left:280px;top:115px"><div class="base"></div><div class="roof"></div><div class="window"></div><div class="line"></div></div>
+  <div id="fw1" class="wheel-art placed" style="display:none;position:absolute;left:205px;top:180px;transform:scale(.9)"></div><div id="fw2" class="wheel-art placed" style="display:none;position:absolute;left:445px;top:180px;transform:scale(.9)"></div><div id="fengine" class="engine-art placed" style="display:none;position:absolute;left:306px;top:126px"></div>
+</div></div>
+<div class="tray"><span class="tray-label">Choose a part</span>
+<div class="tray-part" data-type="body"><div class="body-art"><div class="base"></div><div class="roof"></div><div class="window"></div><div class="line"></div></div><b>Body</b></div>
+<div class="tray-part" data-type="wheel"><div class="wheel-art"></div><b>Tire</b></div>
+<div class="tray-part" data-type="engine"><div class="engine-art"></div><b>Motor</b></div>
+</div>
+<div class="toast" id="toast">Nice fit!</div>
+<div class="finish" id="finish"><small>BUILD COMPLETE</small><h1>Ready to roll!</h1><p>Body, motor, and tires assembled.</p><button id="again">Build another</button></div>
 <script>
-(() => {
-  const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-  const menu=document.getElementById('menu'),title=document.getElementById('title'),copy=document.getElementById('copy'),startBtn=document.getElementById('start');
-  const fuelEl=document.getElementById('fuel'),distEl=document.getElementById('distance');
-  let W,H,dpr,playing=false,ended=false,last=0,time=0,camera=0,groundOffset=0;
-  let car={x:180,y:0,vx:0,vy:0,angle:0,angular:0,ground:false,wheelSpin:0}, keys={left:false,right:false};
-  const coins=[]; let fuel=100,spawnX=500;
-
-  function resize(){ dpr=Math.min(devicePixelRatio||1,2); W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0); }
-  addEventListener('resize',resize);resize();
-
-  function terrain(x){
-    const base=H*.68;
-    return base + Math.sin(x*.004+0.4)*H*.055 + Math.sin(x*.0013+1.7)*H*.11;
-  }
-  function angleAt(x){ return Math.atan2(terrain(x+20)-terrain(x-20),40); }
-  function coinCheck(){ if(coins.length<8 || spawnX<camera+W+400){
-    const x=spawnX; spawnX+=180+Math.random()*220;
-    coins.push({x,y:terrain(x)-58-Math.random()*30,taken:false});
-  }}
-  function reset(){
-    car={x:180,y:terrain(180)-42,vx:0,vy:0,angle:0,angular:0,ground:false,wheelSpin:0};camera=0;fuel=100;coins.length=0;spawnX=500;time=0;ended=false;car.y-=50;
-  }
-  function end(){ if(ended)return;ended=true;playing=false;title.innerHTML='Nice run!';copy.textContent=`You rolled ${Math.max(0,Math.floor((car.x-180)/10))} metres before stopping.`;startBtn.textContent='Roll again';menu.classList.remove('hidden'); }
-
-  function bind(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventPrevent?e.preventPrevent():e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId);el.classList.add('pressed')});const up=()=>{keys[key]=false;el.classList.remove('pressed')};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
-  bind('gas','right');bind('brake','left');
-  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.code==='Space'&&!playing)start()});
-  addEventListener('keyup',e=>{if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false});
-
-  function start(){reset();menu.classList.add('hidden');playing=true;last=performance.now()}
-  startBtn.onclick=start;
-
-  function update(dt){
-    time+=dt;
-    coinCheck();
-    const surface=terrain(car.x),groundY=surface-27;
-    car.ground=Math.abs(car.y-groundY)<16 && car.vy>=-200;
-    if(playing){
-      if(keys.right&&fuel>0){car.vx+=260*dt;fuel-=7*dt}
-      if(keys.left){car.vx-=170*dt}
-      car.vx*=Math.pow(car.ground?.992:.987,dt*60);
-      car.vx=Math.max(-220,Math.min(440,car.vx));
-      if(car.ground){
-        const slope=angleAt(car.x);car.angle+=(slope-car.angle)*Math.min(1,dt*7);car.y=groundY;car.vy=0;
-        car.wheelSpin+=car.vx*dt/20;
-      }else{car.vy+=780*dt;car.angular+=(-.12*car.vx)*dt*.002}
-      car.x+=car.vx*dt;car.y+=car.vy*dt;
-      car.angle+=(car.angular||0)*dt;
-      if(car.ground)car.angular*=.9;
-      if(fuel<=0&&Math.abs(car.vx)<8&&car.ground)end();
-      if(car.y>H+100)end();
-      coins.forEach(c=>{if(!c.taken&&Math.hypot(car.x-c.x,(car.y)-c.y)<38){c.taken=true;fuel=Math.min(100,fuel+14)}});
-    }
-    camera+=(car.x-220-camera)*Math.min(1,dt*3);
-    fuelEl.textContent=Math.max(0,Math.ceil(fuel))+'%';distEl.textContent=Math.max(0,Math.floor((car.x-180)/10))+'m';
-  }
-
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    // sky
-    ctx.fillStyle='#bfe2df';ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='rgba(255,255,255,.72)';
-    drawCloud(120-camera*.08,115,1);drawCloud(520-camera*.06,85,.75);drawCloud(920-camera*.08,145,.9);
-    // hills
-    ctx.fillStyle='#a9cbbb';ctx.beginPath();ctx.moveTo(0,H);for(let sx=-100;sx<W+200;sx+=40){let wx=sx+camera*.18;ctx.lineTo(sx,H*.62-Math.sin(wx*.006)*55-Math.sin(wx*.012)*18)}ctx.lineTo(W,H);ctx.fill();
-    ctx.fillStyle='#84b69e';ctx.beginPath();ctx.moveTo(0,H);for(let sx=-100;sx<W+200;sx+=30){let wx=sx+camera*.32;ctx.lineTo(sx,H*.68-Math.sin(wx*.008+1)*45)}ctx.lineTo(W,H);ctx.fill();
-    // road
-    ctx.fillStyle='#627b54';ctx.beginPath();ctx.moveTo(-20,H);
-    for(let sx=-40;sx<W+60;sx+=10){const wx=sx+camera;ctx.lineTo(sx,terrain(wx));}
-    ctx.lineTo(W+60,H);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#f8edcf';ctx.lineWidth=7;ctx.beginPath();for(let sx=-40;sx<W+60;sx+=10){const wx=sx+camera,sy=terrain(wx);sx===-40?ctx.moveTo(sx,sy):ctx.lineTo(sx,sy)}ctx.stroke();
-    ctx.strokeStyle='#3f5d43';ctx.lineWidth=2;ctx.beginPath();for(let sx=-40;sx<W+60;sx+=10){const wx=sx+camera,sy=terrain(wx);sx===-40?ctx.moveTo(sx,sy):ctx.lineTo(sx,sy)}ctx.stroke();
-
-    coins.forEach(c=>{if(c.taken)return;const sx=c.x-camera;if(sx>-30&&sx<W+30){ctx.save();ctx.translate(sx,c.y+Math.sin(time*5+c.x)*4);ctx.rotate(Math.sin(time*3+c.x)*.12);ctx.fillStyle='#ffc95a';ctx.strokeStyle='#17243b';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,12,16,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff1b5';ctx.beginPath();ctx.ellipse(-3,-2,4,8,0,0,Math.PI*2);ctx.fill();ctx.restore()}});
-
-    drawCar(car.x-camera,car.y,car.angle);
-  }
-  function drawCloud(x,y,s){ctx.beginPath();ctx.arc(x,y,25*s,Math.PI,0);ctx.arc(x+28*s,y-8*s,28*s,Math.PI,0);ctx.arc(x+58*s,y,22*s,Math.PI,0);ctx.lineTo(x+58*s,y+12*s);ctx.lineTo(x-25*s,y+12*s);ctx.fill()}
-  function drawCar(x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle='#17243b';ctx.lineWidth=4;ctx.lineJoin='round';
-    // chassis
-    ctx.fillStyle='#f47a3a';ctx.beginPath();ctx.moveTo(-43,-11);ctx.quadraticCurveTo(-41,-29,-24,-31);ctx.lineTo(-5,-31);ctx.lineTo(12,-49);ctx.quadraticCurveTo(28,-52,39,-36);ctx.lineTo(49,-15);ctx.quadraticCurveTo(52,-7,43,-4);ctx.lineTo(-39,-4);ctx.quadraticCurveTo(-48,-5,-43,-11);ctx.fill();ctx.stroke();
-    // windows
-    ctx.fillStyle='#bce0df';ctx.beginPath();ctx.moveTo(-2,-32);ctx.lineTo(13,-44);ctx.quadraticCurveTo(23,-45,31,-35);ctx.lineTo(35,-18);ctx.lineTo(1,-18);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#17243b';ctx.beginPath();ctx.moveTo(13,-43);ctx.lineTo(11,-18);ctx.stroke();
-    // headlights and bumper
-    ctx.fillStyle='#fff4ae';ctx.beginPath();ctx.arc(42,-21,5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.strokeStyle='#17243b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-43,-4);ctx.lineTo(-31,4);ctx.moveTo(43,-4);ctx.lineTo(49,3);ctx.stroke();
-    // wheels
-    [-27,31].forEach(wx=>{ctx.save();ctx.translate(wx,2);ctx.fillStyle='#17243b';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff8e8';ctx.beginPath();ctx.arc(0,0,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#17243b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);ctx.moveTo(0,-7);ctx.lineTo(0,7);ctx.stroke();ctx.restore()});
-    ctx.restore();
-  }
-  function loop(now){const dt=Math.min(.032,(now-last)/1000||0);last=now;if(playing)update(dt);else update(Math.min(dt,.016));draw();requestAnimationFrame(loop)}
-  reset();requestAnimationFrame(loop);
-})();
+let count=0,drag=null,offset={x:0,y:0};const toast=document.getElementById('toast'),finish=document.getElementById('finish');
+function update(){document.getElementById('pct').textContent=Math.round(count/4*100)+'%';for(let i=0;i<4;i++)document.getElementById('d'+i).classList.toggle('on',i<count)}
+function clonePart(type){const el=document.querySelector('.tray-part[data-type="'+type+'"]');const art=el.querySelector(':scope > div').cloneNode(true);art.classList.add('part');art.dataset.type=type;document.body.appendChild(art);return art}
+function point(e){return e.touches?e.touches[0]:e}
+}
+function rect(el){return el.getBoundingClientRect()}
+document.querySelectorAll('.tray-part').forEach(tray=>{
+ tray.addEventListener('pointerdown',e=>{e.preventDefault();const type=tray.dataset.type;if(tray.dataset.used)return;drag=clonePart(type);const pr=rect(tray),q=point(e);drag.style.left=(pr.left+pr.width/2-35)+'px';drag.style.top=(pr.top+pr.height/2-35)+'px';drag.setPointerCapture?.(e.pointerId);offset={x:q.clientX-pr.left-pr.width/2,y:q.clientY-pr.top-pr.height/2};tray.dataset.used='1';tray.style.opacity='.35';});
+});
+window.addEventListener('pointermove',e=>{if(!drag)return;const q=point(e);drag.style.left=(q.clientX-offset.x-35)+'px';drag.style.top=(q.clientY-offset.y-35)+'px'});
+window.addEventListener('pointerup',e=>{if(!drag)return;const q=point(e),type=drag.dataset.type;let slot=null;if(type==='wheel'){slot=[...document.querySelectorAll('.wheel-slot')].find(s=>{const r=rect(s);return q.clientX>r.left&&q.clientX<r.right&&q.clientY>r.top&&q.clientY<r.bottom&&!s.dataset.done})}else{slot=document.querySelector('.'+(type==='body'?'body-slot':'engine-slot'))};if(slot){const r=rect(slot);let cx=r.left+r.width/2,cy=r.top+r.height/2;drag.remove();slot.dataset.done='1';count++;if(type==='body'){const el=document.getElementById('fbody');el.style.display='block'}else if(type==='wheel'){const id=document.querySelectorAll('.wheel-slot')[0].dataset.done&&!document.querySelectorAll('.wheel-slot')[1].dataset.done?'fw1':'fw'+(slot.classList.contains('left')?'1':'2');document.getElementById(id).style.display='block'}else document.getElementById('fengine').style.display='block';toast.textContent=type==='wheel'?'Rolling tire!':type==='body'?'Great body!':'Motor in!';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),700);update();if(count===4)setTimeout(()=>finish.classList.add('show'),500)}else{drag.remove();const tray=document.querySelector('.tray-part[data-type="'+type+'"]');tray.dataset.used='';tray.style.opacity='1'}});
+document.getElementById('again').onclick=()=>location.reload();
+update();
 </script>
 </body>
 </html>
