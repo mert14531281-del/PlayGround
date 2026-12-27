@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const port = Number(process.env.PORT || 3002);
+const port = Number(process.env.PORT || process.env.npm_config_port || 3000);
 const root = __dirname;
 
 const server = http.createServer((req, res) => {
